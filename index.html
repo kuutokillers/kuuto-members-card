@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kuuTo MEMBERS CARD</title>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="kuuTo">
+  <meta name="theme-color" content="#f7f5f0">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid;
+      place-items: center; padding: 24px;
+      background: #f7f5f0; color: #222;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      text-align: center;
+    }
+    main { width: min(100%, 420px); }
+    img {
+      width: min(72vw, 260px); height: auto;
+      display: block; margin: 0 auto 28px;
+    }
+    h1 { font-size: 20px; font-weight: 500; letter-spacing: .16em; }
+    p { color: #666; line-height: 1.8; }
+    a {
+      display: block; padding: 16px 20px; border-radius: 8px;
+      background: #222; color: white; text-decoration: none;
+      font-weight: 600; margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="apple-touch-icon.png" alt="kuuTo ロゴ">
+    <h1>kuuTo MEMBERS CARD</h1>
+    <p id="message">会員証を開くには、下のボタンをタップしてください。</p>
+    <a id="openCard" href="#">会員証を開く</a>
+  </main>
+  <script>
+    const token = new URLSearchParams(location.search).get('m');
+    const message = document.getElementById('message');
+    const button = document.getElementById('openCard');
+    if (token) {
+      const cardUrl =
+        'https://script.google.com/macros/s/AKfycbxHNR3iUVd_rUpdoruSbwda-XfkutaH7MVYRDyJzWVqY6fenoJlyYfvdBicrz21Q9fs/exec?m='
+        + encodeURIComponent(token);
+      button.href = cardUrl;
+      const isHomeScreen =
+        window.navigator.standalone === true ||
+        window.matchMedia('(display-mode: standalone)').matches;
+      if (isHomeScreen) {
+        location.replace(cardUrl);
+      }
+    } else {
+      message.textContent = '会員専用のQRコードからアクセスしてください。';
+      button.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
